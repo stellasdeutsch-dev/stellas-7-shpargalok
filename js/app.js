@@ -82,9 +82,9 @@
 
   /* карточки уходят под низ стопки, пока кипит чайник */
   var deck = $$('#fls .fl'), rot = [7,-5,0];
-  function lay(){ deck.forEach(function(c,i){ G.to(c,{rotation:rot[i],x:0,duration:.35}); c.style.zIndex = i; }); }
+  function lay(){ deck.forEach(function(c,i){ G.to(c,{rotation:rot[i],x:0,y:0,duration:.35}); c.style.zIndex = i; }); }
   var ft = G.timeline({repeat:-1,repeatDelay:1.1,scrollTrigger:{trigger:'#kett',start:'top bottom',end:'bottom top',toggleActions:'play pause resume pause'}});
-  ft.to({}, {duration:.6,onComplete:function(){ var c = deck[2]; G.to(c,{x:phone?120:170,rotation:16,duration:.35,ease:'power2.in',onComplete:function(){ deck.unshift(deck.pop()); lay(); }}); }});
+  ft.to({}, {duration:.6,onComplete:function(){ var c = deck[2]; G.to(c,{x:phone?46:170,y:phone?-60:0,rotation:phone?10:16,duration:.35,ease:'power2.in',onComplete:function(){ deck.unshift(deck.pop()); lay(); }}); }});
   G.fromTo('.kt',{rotation:-1.5},{rotation:1.5,transformOrigin:'50% 100%',duration:.14,yoyo:true,repeat:-1,repeatDelay:.05});
 
   /* мяч катится по маршруту A0, A1, A2 */
